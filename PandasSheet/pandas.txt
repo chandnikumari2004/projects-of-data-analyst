@@ -1,0 +1,43 @@
+Pandas Beginner Notes: Essentials for Data Analysis & Dashboards
+?? 1. Core Concepts
+* DataFrame: 2D labeled data structure (like Excel table).
+* Series: 1D labeled array (like a single column).
+* Index: Labels for rows; helps with selection and alignment.
+?? 2. Loading Data
+df = pd.read_csv('file.csv') 
+df = pd.read_excel('file.xlsx') 	
+3. Exploring Data
+df.head() ,df.tail() , df.shape , df.info() ,df.describe() 
+Cleaning Data
+df.dropna() 
+df.fillna(0)
+ df['col'].astype(int) 
+df.rename(columns={'A':'B'}) 
+df.drop(['col1','col2'], axis=1) 
+?? 5. Filtering & Selection
+df['Sales'] df[['Sales','Profit']]
+ df[df['Region']=='East']
+ df.loc[0] df.iloc[0] 
+6. Sorting & Grouping
+df.sort_values('Sales', ascending=False) 
+df.groupby('Region')['Sales'].sum()
+ df.groupby(['Region','Category']).mean() 
+?? 7. Aggregation
+df.agg({'Sales':'sum', 'Profit':'mean'}) 
+df.groupby('Region').agg(['sum','mean']) 
+?? 8. Merging & Joining
+pd.merge(df1, df2, on='ID') 
+pd.concat([df1, df2], axis=0) 
+?? 9. Pivot Tables
+pd.pivot_table(df, index='Region', values='Sales', aggfunc='sum') 
+?? 10. Visualization
+df.plot(kind='bar', x='Region', y='Sales') 
+?? Pro Tips
+* Use .groupby() + .agg() for KPI summaries.
+* Clean with .dropna(), .fillna(), and .astype() before analysis.
+* Use .pivot_table() for dynamic summaries.
+* Combine Pandas with Matplotlib or Seaborn for visual output.
+If you'd like, I can also help you format this into a printable layout or turn it into a dashboard-style reference sheet. Want to try that next?
+
+
+
